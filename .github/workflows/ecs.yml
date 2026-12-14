@@ -17,6 +17,6 @@ permissions:
 
 jobs:
   easy-coding-standard:
-    uses: php-forge/actions/.github/workflows/ecs.yml@4aaec87a6fdc921e51a554912ceb07dacf18916f # v3.0.2
+    uses: php-forge/actions/.github/workflows/ecs.yml@22b2bca3eccc03e0ad3876aee117cf2c846a0cfb # v3.0.4
     with:
       command-options: check src --config src/ecs-83.php --ansi
