@@ -69,19 +69,19 @@ declare(strict_types=1);
 /** @var \Symplify\EasyCodingStandard\Configuration\ECSConfigBuilder $ecsConfigBuilder */
 $ecsConfigBuilder = require __DIR__ . '/vendor/php-forge/coding-standard/src/ecs-83.php';
 
-return $ecsConfigBuilder
-    ->withPaths(
-        [
-            __DIR__ . '/src',
-            __DIR__ . '/tests',
-        ],
-    )
-    ->withSkip(
-        [
-            // project-specific skips here.
-        ],
-    );
+return $ecsConfigBuilder->withPaths(
+    [
+        __DIR__ . '/src',
+        __DIR__ . '/tests',
+    ],
+);
 ```
+
+The shared rules separate PHPDoc groups such as `@template` and `@extends` or `@param` and `@return`. They also normalize
+spacing in single-line `@var` comments and insert a blank line before `return`, `throw` and `try` after another statement.
+
+For project-specific rules, load a separate ECS set with `withSets()`. Calling `withRules()` or `withSkip()` again
+replaces the corresponding list on the shared builder.
 
 ### Rector wrapper (rector.php)
 
