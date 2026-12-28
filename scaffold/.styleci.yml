@@ -1,4 +1,4 @@
-# PER-CS 3.0 for StyleCI, shared by php-forge/coding-standard.
+# Shared by php-forge/coding-standard.
 preset: none
 
 risky: true
@@ -11,7 +11,7 @@ finder:
     - vendor
 
 enabled:
-  # PER-CS 3.0
+  # PER-CS
   - array_indentation
   - binary_operator_at_least_one_space
   - blank_line_after_namespace

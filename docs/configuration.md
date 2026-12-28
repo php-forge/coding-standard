@@ -77,8 +77,7 @@ The ECS files return a builder. The Rector files return a closure that accepts `
 
 ## StyleCI
 
-Scaffold copies `.styleci.yml` to the project root and updates it with the package. It applies PER-CS 3.0 and parses
-code as PHP 8.4.
+Scaffold copies `.styleci.yml` to the project root and updates it with the package.
 
 StyleCI does not read `ecs.php`. To use your own rules, add `.styleci.yml` to `extra.scaffold.ignore` before
 synchronizing; otherwise the first synchronization replaces the existing file.

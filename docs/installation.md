@@ -62,7 +62,8 @@ vendor/bin/scaffold sync --dry-run
 vendor/bin/scaffold sync
 ```
 
-Later synchronizations keep the existing `ecs.php` and `rector.php`.
+Later synchronizations keep the existing `ecs.php` and `rector.php`. To keep an existing `.styleci.yml`, add it to
+`extra.scaffold.ignore` before the first `sync`.
 
 Continue with [configuration](configuration.md) or the [agent skill installation](agents.md).
 

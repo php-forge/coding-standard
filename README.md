@@ -9,7 +9,7 @@
 <!-- markdownlint-enable MD041 -->
 
 <p align="center">
-    <strong>Coding Standard shares one set of PER-CS 3.0 rules for ECS, Rector and StyleCI across PHP projects through Composer and selects the profile from each project's minimum PHP version.</strong>
+    <strong>Coding Standard shares PER-CS 3.0 rules for ECS, Rector migrations and a StyleCI configuration across PHP projects through Composer, and selects the profile from each project's minimum PHP version.</strong>
 </p>
 
 ## Features

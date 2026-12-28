@@ -10,7 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - docs: standardize README documentation links and AI assistance.
 - docs: add the Facebook link to the `README.md` social section.
 - feat: separate PHPDoc groups, normalize inline `@var` spacing and add blank lines before `return`, `throw` and `try` in shared ECS rules.
-- feat!: share ECS and Rector profiles through `Linter`, detect the PHP target from `composer.json` and scaffold PER-CS 3.0 `.styleci.yml`.
+- feat!: share ECS and Rector profiles through `Linter`, detect the PHP target from `composer.json` and scaffold a shared `.styleci.yml`.
 
 ## 0.3.5 November 12, 2026
 
