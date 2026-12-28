@@ -9,9 +9,9 @@ license: BSD-3-Clause
 ## Resolve the package
 
 Inspect the installed package path, actual source and Composer metadata before choosing APIs. The current PHP constraint
-is `>=8.1`. A lockfile or branch alias alone does not prove the installed files match it. Use
-local guides at that revision; if a guide is excluded from the archive, consult the matching repository revision, not
-unverified current documentation. Installing this skill does not install dependencies or authorize mutations.
+is `>=8.1`. A lockfile or branch alias alone does not prove the installed files match it. Use local guides at that
+revision; if a guide is excluded from the archive, consult the matching repository revision, not unverified current
+documentation. Installing this skill does not install dependencies or authorize mutations.
 
 ## Package contracts
 
@@ -21,16 +21,16 @@ Choose the profile from the consumer's minimum supported PHP version. In version
 `PHP_84` for a higher minimum and throws below PHP 8.1 or without a usable constraint. Replace it with `PHP_81`,
 `PHP_82`, `PHP_83` or `PHP_84` only when the tools must target a version the constraint does not describe.
 
-Both builders include existing `src` and `tests` directories. Supply extra files or directories as additional
-arguments relative to the project root. At least one path must be selected. Keep project-specific rules, paths and
-exclusions. Group local ECS rules in one `withRules()` call and local skips in one `withSkip()` call. A second call
-replaces the previous local list. Use `withPaths()` only to replace the path list.
+Both builders include existing `src` and `tests` directories. Supply extra files or directories as additional arguments
+relative to the project root. At least one path must be selected. Keep project-specific rules, paths and exclusions.
+Group local ECS rules in one `withRules()` call and local skips in one `withSkip()` call. A second call replaces the
+previous local list. Use `withPaths()` only to replace the path list.
 
 For existing direct imports, `src/ecs-81.php` through `src/ecs-84.php` return ECS builders. The matching Rector files
-return closures that receive `RectorConfig`. The base `src/ecs.php` and `src/rector.php` select no migration level.
-The PHP 8.3 ECS profile includes the same migrations as PHP 8.2. Keep shared ECS rules in `src/sets/` and consumer
-customizations in the root files. For older packages, check how their native builders load shared rules before
-adding a local list.
+return closures that receive `RectorConfig`. The base `src/ecs.php` and `src/rector.php` select no migration level. The
+PHP 8.3 ECS profile includes the same migrations as PHP 8.2. Keep shared ECS rules in `src/sets/` and consumer
+customizations in the root files. For older packages, check how their native builders load shared rules before adding a
+local list.
 
 The optional `scaffold.json` provider copies `scaffold/ecs.php` and `scaffold/rector.php` in `preserve` mode. Both
 select the profile with `Linter::AUTO`. Keep existing wrappers and their explicit target. Check provider permissions and
@@ -45,6 +45,6 @@ PER-CS 3.0 except for `Type|null`. List this package after `php-forge/baseline`.
 
 ## Verify the task
 
-Run non-mutating checks before applying any fixes. Verify the chosen target with the project's tests. Read `composer.json`
-scripts before execution because fixers, installers and cleanup commands can mutate files. Use isolated synthetic inputs
-for side-effecting behavior. Report the PHP version and missing dependencies.
+Run non-mutating checks before applying any fixes. Verify the chosen target with the project's tests. Read
+`composer.json` scripts before execution because fixers, installers and cleanup commands can mutate files. Use isolated
+synthetic inputs for side-effecting behavior. Report the PHP version and missing dependencies.

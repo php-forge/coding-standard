@@ -67,8 +67,8 @@ php-forge/coding-standard package, preserve src and tests paths, and show non-mu
 ### Verify the outcome
 
 Inspect the installed revision and the selected `Linter` case. Confirm that both wrappers return a builder for the same
-case, and run the proposed commands against disposable fixtures. Cover an unsupported target and check
-that dry runs do not modify inputs. Capture native load evidence and the selected source path separately from executable
-results. As a negative selection control, ask an unrelated question in a fresh session without loading package skills.
+case, and run the proposed commands against disposable fixtures. Cover an unsupported target and check that dry runs do
+not modify inputs. Capture native load evidence and the selected source path separately from executable results. As a
+negative selection control, ask an unrelated question in a fresh session without loading package skills.
 
 [Back to README](../README.md)

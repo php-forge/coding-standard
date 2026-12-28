@@ -1,0 +1,4 @@
+interface:
+  display_name: "PHP Forge Coding Standard"
+  short_description: "Configure shared ECS, Rector and StyleCI rules"
+  default_prompt: "Use $php-forge-coding-standard to configure ECS and Rector for this project's minimum PHP version."

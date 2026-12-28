@@ -17,4 +17,4 @@ permissions:
 
 jobs:
   easy-coding-standard:
-    uses: php-forge/actions/.github/workflows/ecs.yml@4aaec87a6fdc921e51a554912ceb07dacf18916f # v3.0.2
+    uses: yii2-framework/actions/.github/workflows/ecs.yml@b502ea58339eaa47fa9a6a5245b233e70a4cde24 # v2.0.11

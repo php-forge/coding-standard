@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   scorecard:
-    uses: php-forge/actions/.github/workflows/scorecard.yml@4aaec87a6fdc921e51a554912ceb07dacf18916f # v3.0.2
+    uses: yii2-framework/actions/.github/workflows/scorecard.yml@b502ea58339eaa47fa9a6a5245b233e70a4cde24 # v2.0.11
     permissions:
       contents: read # Required to check out the repository.
       id-token: write # Required to sign published results with the GitHub OIDC token.
