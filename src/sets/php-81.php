@@ -11,13 +11,13 @@ use PhpCsFixer\Fixer\FunctionNotation\MethodArgumentSpaceFixer;
 use PhpCsFixer\Fixer\ListNotation\ListSyntaxFixer;
 use PhpCsFixer\Fixer\NamespaceNotation\CleanNamespaceFixer;
 use PhpCsFixer\Fixer\Operator\{AssignNullCoalescingToCoalesceEqualFixer, TernaryToNullCoalescingFixer};
-use PhpCsFixer\Fixer\Whitespace\HeredocIndentationFixer;
 use Symplify\EasyCodingStandard\Config\ECSConfig;
 
 /**
- * Non-risky PHP 8.1 migration rules, matching PHP-CS-Fixer's `@PHP8x1Migration` set.
+ * Non-risky PHP 8.1 migration rules from PHP-CS-Fixer's `@PHP8x1Migration` set, without `HeredocIndentationFixer`.
  *
- * The shared base configuration still excludes `HeredocIndentationFixer` when this set is used by a versioned wrapper.
+ * That fixer indents from the line of the opening marker, so it moves heredoc bodies already placed one level inside
+ * their statement, as PER-CS 3.0 requires.
  */
 return ECSConfig::configure()
     ->withConfiguredRule(
@@ -37,7 +37,6 @@ return ECSConfig::configure()
             ArraySyntaxFixer::class,
             AssignNullCoalescingToCoalesceEqualFixer::class,
             CleanNamespaceFixer::class,
-            HeredocIndentationFixer::class,
             ListSyntaxFixer::class,
             ModifierKeywordsFixer::class,
             NormalizeIndexBraceFixer::class,

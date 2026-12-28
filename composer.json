@@ -25,19 +25,20 @@
     },
     "require-dev": {
         "php-forge/baseline": "^0.2",
-        "yii2-extensions/scaffold": "^0.2"
+        "php-forge/scaffold": "^0.7.3"
     },
     "autoload": {
         "psr-4": {
-            "PHPForge\\CodingStandard\\": "./"
+            "PHPForge\\CodingStandard\\": "src/"
         }
     },
     "extra": {
         "branch-alias": {
-            "dev-main": "0.4.x-dev"
+            "dev-main": "0.5.x-dev"
         },
         "scaffold": {
             "manifest": "scaffold.json",
+            "auto": false,
             "allowed-packages": [
                 "php-forge/baseline"
             ]
@@ -49,11 +50,13 @@
     "config": {
         "sort-packages": true,
         "allow-plugins": {
-            "yii2-extensions/scaffold": true
+            "php-forge/scaffold": true
         }
     },
     "scripts": {
-        "ecs": "./vendor/bin/ecs check src --config src/ecs-83.php --fix",
-        "rector": "./vendor/bin/rector process src --config src/rector-83.php"
+        "ecs": "ecs check --fix",
+        "ecs-check": "ecs check --ansi",
+        "rector": "rector process",
+        "rector-check": "rector process --dry-run"
     }
 }

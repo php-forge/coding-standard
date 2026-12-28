@@ -5,11 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## 0.3.6 Under development
+## 0.4.0 Under development
 
 - docs: standardize README documentation links and AI assistance.
 - docs: add the Facebook link to the `README.md` social section.
 - feat: separate PHPDoc groups, normalize inline `@var` spacing and add blank lines before `return`, `throw` and `try` in shared ECS rules.
+- feat!: share ECS and Rector profiles through `Linter`, detect the PHP target from `composer.json` and scaffold PER-CS 3.0 `.styleci.yml`.
 
 ## 0.3.5 November 12, 2026
 

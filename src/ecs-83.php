@@ -2,15 +2,14 @@
 
 declare(strict_types=1);
 
-/**
- * ECS configuration targeting PHP `8.3` syntax.
- *
- * Adds explicit ECS rules equivalent to the `@PHP83Migration` PHP-CS-Fixer set.
- *
- * @var \Symplify\EasyCodingStandard\Configuration\ECSConfigBuilder
- */
-$builder = require __DIR__ . '/ecs.php';
+use Symplify\EasyCodingStandard\Config\ECSConfig;
 
-return $builder->withSets(
-    [__DIR__ . '/sets/php-82.php'],
+/**
+ * Applies the shared ECS rules and migrations up to PHP `8.3`. PHP 8.3 introduces no additional ECS migration rules.
+ */
+return ECSConfig::configure()->withSets(
+    [
+        __DIR__ . '/sets/base.php',
+        __DIR__ . '/sets/php-82.php',
+    ],
 );

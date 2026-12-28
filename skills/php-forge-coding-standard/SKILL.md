@@ -1,6 +1,6 @@
 ---
 name: php-forge-coding-standard
-description: Configure php-forge/coding-standard in a PHP project by selecting its ECS and Rector entrypoints for the project's minimum PHP version, writing or reviewing the root wrappers and verifying them with non-mutating runs. Use for this package rather than general ECS or Rector rule questions.
+description: Configure php-forge/coding-standard in a PHP project by writing or reviewing the root ECS and Rector wrappers for the project's minimum PHP version, its scaffolded templates and shared .styleci.yml, and verifying them with non-mutating runs. Use for this package rather than general ECS, Rector or StyleCI rule questions.
 license: BSD-3-Clause
 ---
 
@@ -15,24 +15,36 @@ unverified current documentation. Installing this skill does not install depende
 
 ## Package contracts
 
-Select `src/ecs-81.php` through `ecs-84.php` and the corresponding Rector configuration from the consumer's minimum
-supported PHP version, not the interpreter currently running. For other minimum versions, inspect the available sets
-and explain that no matching wrapper is provided. Plain `ecs.php` and `rector.php` do not select a migration level.
-`ecs-83.php` applies the PHP 8.2 rule set because the package has no 8.3-specific ECS rules. Inspect actual
-configuration files: an ECS entrypoint returns a builder; the Rector configuration returns a closure that receives
-`RectorConfig`. Do not assume interchangeable wrapper shapes.
+Choose the profile from the consumer's minimum supported PHP version. In version 0.4, return
+`PHPForge\CodingStandard\Linter::AUTO->ecs(__DIR__)` from the root `ecs.php` and `Linter::AUTO->rector(__DIR__)` from
+`rector.php`. `AUTO` reads `require.php` from the project's `composer.json`, takes the lowest version it names, uses
+`PHP_84` for a higher minimum and throws below PHP 8.1 or without a usable constraint. Replace it with `PHP_81`,
+`PHP_82`, `PHP_83` or `PHP_84` only when the tools must target a version the constraint does not describe.
 
-The package can also scaffold the root `ecs.php` and `rector.php` wrappers through its `scaffold.json` in `preserve`
-mode, which never overwrites an existing file. Check for existing root wrappers and the project's scaffold
-configuration before writing one, and edit the existing wrapper instead of replacing it.
+Both builders include existing `src` and `tests` directories. Supply extra files or directories as additional
+arguments relative to the project root. At least one path must be selected. Keep project-specific rules, paths and
+exclusions. Group local ECS rules in one `withRules()` call and local skips in one `withSkip()` call. A second call
+replaces the previous local list. Use `withPaths()` only to replace the path list.
 
-Preserve consumer paths and justified skips. Run non-mutating checks first; ECS/Rector fix commands change files.
-Do not raise the language target merely to clear a finding. Verify installed ECS/Rector compatibility and the selected
-configuration with the consumer's tests.
+For existing direct imports, `src/ecs-81.php` through `src/ecs-84.php` return ECS builders. The matching Rector files
+return closures that receive `RectorConfig`. The base `src/ecs.php` and `src/rector.php` select no migration level.
+The PHP 8.3 ECS profile includes the same migrations as PHP 8.2. Keep shared ECS rules in `src/sets/` and consumer
+customizations in the root files. For older packages, check how their native builders load shared rules before
+adding a local list.
+
+The optional `scaffold.json` provider copies `scaffold/ecs.php` and `scaffold/rector.php` in `preserve` mode. Both
+select the profile with `Linter::AUTO`. Keep existing wrappers and their explicit target. Check provider permissions and
+preview `vendor/bin/scaffold sync --dry-run` before synchronizing. Leave consumer plugin permissions and automatic
+synchronization settings unchanged unless requested.
+
+The provider also ships `.styleci.yml` in `replace` mode. It uses the `none` preset with an explicit list: the part of
+PER-CS 3.0 that StyleCI can express, parsed as PHP 8.4, plus checks that ECS does not run. StyleCI has no PER preset and
+no per-file skips, so it must not duplicate a rule a project may skip or contradict ECS. Do not add a `disabled` list, a
+preset, `heredoc_to_nowdoc`, `heredoc_indentation` or a fixer that rewrites `Type|null`. The shared ECS rules follow
+PER-CS 3.0 except for `Type|null`. List this package after `php-forge/baseline`.
 
 ## Verify the task
 
-Run the relevant existing package checks and independent assertions for the selected operation. Read `composer.json`
-scripts before executing them: fixers, installers and cleanup commands can mutate files. Use isolated synthetic inputs
-for side-effecting behavior. Report the PHP version and missing dependencies. Distinguish native skill discovery,
-activation, generated snippets and executed functional results; none substitutes for the others.
+Run non-mutating checks before applying any fixes. Verify the chosen target with the project's tests. Read `composer.json`
+scripts before execution because fixers, installers and cleanup commands can mutate files. Use isolated synthetic inputs
+for side-effecting behavior. Report the PHP version and missing dependencies.

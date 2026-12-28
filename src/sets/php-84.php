@@ -10,9 +10,7 @@ use Symplify\EasyCodingStandard\Config\ECSConfig;
  * Non-risky PHP 8.4 migration rules, including all earlier migration rules.
  */
 return ECSConfig::configure()
-    ->withSets(
-        [__DIR__ . '/php-82.php'],
-    )
+    ->withSets([__DIR__ . '/php-82.php'])
     ->withRules(
         [
             NewExpressionParenthesesFixer::class,
