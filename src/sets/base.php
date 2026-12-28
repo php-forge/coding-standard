@@ -40,7 +40,6 @@ return ECSConfig::configure()
             'tokens' => [
                 'curly_brace_block',
                 'extra',
-                'use',
             ],
         ],
     )

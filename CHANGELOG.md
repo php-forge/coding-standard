@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## 0.4.1 Under development
 
+- fix: keep the blank line between class imports and `use function` or `use const` imports after a grouped `use` statement.
+
 ## 0.4.0 December 28, 2026
 
 - docs: standardize README documentation links and AI assistance.
