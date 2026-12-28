@@ -5,14 +5,24 @@ declare(strict_types=1);
 use PhpCsFixer\Fixer\ClassNotation\{ClassDefinitionFixer, OrderedClassElementsFixer, OrderedTraitsFixer};
 use PhpCsFixer\Fixer\Import\{NoUnusedImportsFixer, OrderedImportsFixer};
 use PhpCsFixer\Fixer\LanguageConstruct\NullableTypeDeclarationFixer;
-use PhpCsFixer\Fixer\Phpdoc\PhpdocTypesOrderFixer;
+use PhpCsFixer\Fixer\Phpdoc\{PhpdocSeparationFixer, PhpdocSingleLineVarSpacingFixer, PhpdocTypesOrderFixer};
 use PhpCsFixer\Fixer\PhpUnit\PhpUnitTestCaseStaticMethodCallsFixer;
 use PhpCsFixer\Fixer\Strict\{DeclareStrictTypesFixer, StrictComparisonFixer, StrictParamFixer};
 use PhpCsFixer\Fixer\StringNotation\SingleQuoteFixer;
-use PhpCsFixer\Fixer\Whitespace\{HeredocIndentationFixer, NoExtraBlankLinesFixer};
+use PhpCsFixer\Fixer\Whitespace\{BlankLineBeforeStatementFixer, HeredocIndentationFixer, NoExtraBlankLinesFixer};
 use Symplify\EasyCodingStandard\Config\ECSConfig;
 
 return ECSConfig::configure()
+    ->withConfiguredRule(
+        BlankLineBeforeStatementFixer::class,
+        [
+            'statements' => [
+                'return',
+                'throw',
+                'try',
+            ],
+        ],
+    )
     ->withConfiguredRule(
         ClassDefinitionFixer::class,
         ['space_before_parenthesis' => true],
@@ -80,6 +90,8 @@ return ECSConfig::configure()
             DeclareStrictTypesFixer::class,
             NoUnusedImportsFixer::class,
             OrderedTraitsFixer::class,
+            PhpdocSeparationFixer::class,
+            PhpdocSingleLineVarSpacingFixer::class,
             SingleQuoteFixer::class,
             StrictComparisonFixer::class,
             StrictParamFixer::class,

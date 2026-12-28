@@ -1,7 +1,8 @@
-# Local AI agent, editor, and GitHub CLI config (if present)
-.claude
-.codex
-.config/gh
+# agents (if present)
+.agents
+
+# artifacts (if present)
+artifacts
 
 # codecoverage (if present)
 code_coverage
@@ -12,13 +13,23 @@ c3.php
 # composer
 composer.lock
 
-# GitHub Copilot config (if present)
+# gitHub copilot config (if present)
 .github/agents/**
 .github/copilot-instructions.md
 .github/copilot/**
 .github/instructions/**
 .github/prompts/**
 .github/skills/**
+
+# local ai agent, editor, and github cli config (if present)
+.claude
+.codex
+.config
+
+# local environment files
+.env
+.env.*
+!.env.example
 
 # mac ds_store (if present)
 .DS_Store
@@ -28,7 +39,6 @@ nbproject
 
 # node_modules (if present)
 node_modules
-package-lock.json
 
 # phpstorm project (if present)
 .idea
@@ -40,90 +50,31 @@ package-lock.json
 .phpunit.cache
 .phpunit.result.cache
 
-# vagrant (if present)
-.vagrant
-
-# vendor
-vendor
-
-# vscode project (if present)
-.vscode
-
-# windows thumbnail cache (if present)
-Thumbs.db
-
-# zend studio for eclipse project (if present)
-.buildpath
-.project
-.settings
-# Local AI agent, editor, and GitHub CLI config (if present)
-.claude
-.codex
-.config/gh
-
-# codecoverage (if present)
-code_coverage
-
-# codeception (if present)
-c3.php
-
-# composer
-composer.lock
-
-# GitHub Copilot config (if present)
-.github/agents/**
-.github/copilot-instructions.md
-.github/copilot/**
-.github/instructions/**
-.github/prompts/**
-.github/skills/**
-
-# mac ds_store (if present)
-.DS_Store
-
-# netbeans project (if present)
-nbproject
-
-# node_modules (if present)
-node_modules
-package-lock.json
-
-# phpstorm project (if present)
-.idea
-
-# phpactor (if present)
-.phpactor.*
-
-# phpunit (if present)
-.phpunit.cache
-.phpunit.result.cache
-
-# vagrant (if present)
-.vagrant
-
-# vendor
-vendor
-
-# vscode project (if present)
-.vscode
-
-# windows thumbnail cache (if present)
-Thumbs.db
-
-# zend studio for eclipse project (if present)
-.buildpath
-.project
-.settings
-
-# Package skill discovery; keep other local client state private.
-!/.agents/
-/.agents/*
-!/.agents/skills/
-/.agents/skills/*
-!/.agents/skills/php-forge-coding-standard
-!/.claude/
-/.claude/*
-!/.claude/skills/
-/.claude/skills/*
-!/.claude/skills/php-forge-coding-standard
+# private maintainer files (if present)
 /internal/
+
+# report (if present)
+reports
+
+## skill (if present)
+skills.json
+
+# stryker (if present)
+.stryker-tmp
+
+# vagrant (if present)
+.vagrant
+
+# vendor
+vendor
+
+# vscode project (if present)
+.vscode
+
+# windows thumbnail cache (if present)
+Thumbs.db
+
+# zend studio for eclipse project (if present)
+.buildpath
+.project
+.settings
