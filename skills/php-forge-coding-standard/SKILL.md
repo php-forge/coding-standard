@@ -37,12 +37,10 @@ select the profile with `Linter::AUTO`. Keep existing wrappers and their explici
 preview `vendor/bin/scaffold sync --dry-run` before synchronizing. Leave consumer plugin permissions and automatic
 synchronization settings unchanged unless requested.
 
-The provider also ships `.styleci.yml` in `replace` mode. It uses the `none` preset with an explicit list: the part of
-PER-CS 3.0 that StyleCI can express, parsed as PHP 8.4, plus additional checks. StyleCI has no PER preset, reads only
-that file and has no per-file skips, so a skip in `ecs.php` does not reach a rule both tools apply, such as
-`single_quote`; a project that needs one keeps its own `.styleci.yml` through `extra.scaffold.ignore`. Do not add a
-`disabled` list, a preset, `heredoc_to_nowdoc`, `heredoc_indentation` or a fixer that rewrites `Type|null`. The shared
-ECS rules follow PER-CS 3.0 except for `Type|null`. List this package after `php-forge/baseline`.
+The provider also ships `.styleci.yml` in `replace` mode: PER-CS 3.0, parsed as PHP 8.4. StyleCI does not read
+`ecs.php`; a project that needs its own rules adds `.styleci.yml` to `extra.scaffold.ignore`. In the shared file, do not
+add a preset, a `disabled` list, `heredoc_to_nowdoc`, `heredoc_indentation` or a fixer that rewrites `Type|null`. List
+this package after `php-forge/baseline`.
 
 ## Verify the task
 

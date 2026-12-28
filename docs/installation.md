@@ -33,14 +33,12 @@ Add these scripts to the project's `composer.json`.
 }
 ```
 
-Use `composer rector-check` and `composer ecs-check` to preview changes. To apply them, run `composer rector`, then
-`composer ecs` so newly generated code follows the shared formatting rules. Run both checks again.
+Run `composer rector` before `composer ecs`, so the code Rector writes is formatted too.
 
 ## Scaffolded files
 
-On PHP 8.3 or later, [PHP Forge Scaffold](https://github.com/php-forge/scaffold) can create both files and the shared
-`.styleci.yml` for you. For manual synchronization, merge these settings into the root `composer.json` and retain any
-existing providers. List this package after `php-forge/baseline`, because the last provider of a file wins.
+On PHP 8.3 or later, [PHP Forge Scaffold](https://github.com/php-forge/scaffold) creates `ecs.php`, `rector.php` and
+`.styleci.yml`. Add this package to the root `composer.json`, after `php-forge/baseline` when the project uses it:
 
 ```json
 {
@@ -64,11 +62,7 @@ vendor/bin/scaffold sync --dry-run
 vendor/bin/scaffold sync
 ```
 
-Review the preview before running `sync`. Both templates use `preserve` mode, so subsequent synchronizations keep
-existing files and local changes. Edit the two root files to change profiles or add project rules.
-
-[PHP Forge Baseline](https://github.com/php-forge/baseline) provides development files such as `.editorconfig` and
-`.gitignore`. You can use it independently of the coding standard.
+Later synchronizations keep the existing `ecs.php` and `rector.php`.
 
 Continue with [configuration](configuration.md) or the [agent skill installation](agents.md).
 

@@ -23,8 +23,8 @@ vendor/bin/ecs check
 
 - **ECS** expands nonempty PHPDoc blocks to several lines, separates groups such as `@param` and `@return`, inserts a
   blank line before `return`, `throw` and `try`, and removes extra blank lines.
-- **Rector** applies the PHP migration rules up to the selected version. On recent Rector releases the 0.3 files loaded
-  none of them, so expect proposals such as `str_contains()` or explicit nullable parameters.
+- **Rector** now applies the PHP migration rules up to the selected version, such as `str_contains()` or explicit
+  nullable parameters.
 
 Apply Rector first and ECS second, then run the project's tests on its minimum PHP version:
 
