@@ -1,7 +1,8 @@
 {
     "copy": [
-        { "from": "src/config/ecs.php", "to": "ecs.php" },
-        { "from": "src/config/rector.php", "to": "rector.php" }
+        { "from": "scaffold/ecs.php", "to": "ecs.php" },
+        { "from": "scaffold/rector.php", "to": "rector.php" },
+        { "from": "scaffold/.styleci.yml", "to": ".styleci.yml" }
     ],
     "modes": {
         "ecs.php": "preserve",

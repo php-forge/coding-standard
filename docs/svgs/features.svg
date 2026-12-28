@@ -1,9 +1,15 @@
 <svg viewBox="0 0 1200 260" width="100%" height="240" xmlns="http://www.w3.org/2000/svg">
     <style>
         text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-        .box-bg { fill: #e6f4ea; stroke: #a7cdb3; stroke-width: 1; }
-        .title { font-weight: 700; font-size: 16px; fill: #1a202c; }
-        .content { font-size: 13px; fill: #4a5568; }
+        .box-bg { fill: rgba(31, 136, 61, 0.1); }
+        .title { font-weight: 700; font-size: 16px; fill: #000000; }
+        .content { font-size: 13px; fill: #333333; }
+
+        @media (prefers-color-scheme: dark) {
+            .box-bg { fill: rgba(31, 136, 61, 0.2); }
+            .title { fill: #ffffff; }
+            .content { fill: #ffffff; }
+        }
     </style>
 
     <g>
@@ -11,15 +17,15 @@
         <rect x="20" y="20" width="4" height="100" fill="#1f883d"/>
         <text class="title" x="40" y="50">Composer Distribution</text>
         <text class="content" x="40" y="78">Share one config set across every repository via Composer</text>
-        <text class="content" x="40" y="98">Wrappers reference vendor/php-forge/coding-standard/src/</text>
+        <text class="content" x="40" y="98">Wrappers select the profile from the project's composer.json</text>
     </g>
 
     <g>
         <rect class="box-bg" x="610" y="20" width="570" height="100" rx="6"/>
         <rect x="610" y="20" width="4" height="100" fill="#1f883d"/>
         <text class="title" x="630" y="50">ECS &amp; Rector Configuration</text>
-        <text class="content" x="630" y="78">PER 3.0 + PSR-12 fixers and Rector type-declaration sets</text>
-        <text class="content" x="630" y="98">Per-version wrappers for PHP 8.1, 8.2, 8.3 and 8.4</text>
+        <text class="content" x="630" y="78">PER-CS 3.0 fixers and Rector type-declaration sets</text>
+        <text class="content" x="630" y="98">Profiles for PHP 8.1, 8.2, 8.3 and 8.4</text>
     </g>
 
     <g>
@@ -34,7 +40,7 @@
         <rect class="box-bg" x="610" y="140" width="570" height="100" rx="6"/>
         <rect x="610" y="140" width="4" height="100" fill="#1f883d"/>
         <text class="title" x="630" y="170">Scaffold Provider</text>
-        <text class="content" x="630" y="198">Optional scaffold integration distributes wrapper templates</text>
+        <text class="content" x="630" y="198">Scaffold distributes wrapper templates and .styleci.yml</text>
         <text class="content" x="630" y="218">Preserve mode keeps consumer wrapper edits</text>
     </g>
 </svg>

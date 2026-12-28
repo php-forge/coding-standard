@@ -28,37 +28,14 @@
             "hash": "sha256:825f8c744ffbd2bc2369712e7192b8694129a8ecbc3fd91dc9300fccecf827bd",
             "provider": "php-forge/baseline",
             "source": "metadata/.styleci.yml",
-            "mode": "replace"
+            "mode": "replace",
+            "ejected": true
         },
         "composer-require-checker.json": {
             "hash": "sha256:f4fbbc7876fa3f695b69dd7dc7ad4637d33dfab97fe445b476de26480f85055d",
             "provider": "php-forge/baseline",
             "source": "metadata/composer-require-checker.json",
             "mode": "preserve"
-        },
-        ".github/linters/.codespellrc": {
-            "hash": "sha256:0ec9825d6022c7b0edcdbc6f8a8e3fdea30bbd65f76084cc9f046bdd432bdc1f",
-            "provider": "php-forge/baseline",
-            "source": "metadata/.github/linters/.codespellrc",
-            "mode": "replace"
-        },
-        ".github/linters/.editorconfig-checker.json": {
-            "hash": "sha256:17587db6b4d163e43b47dd1f55809b2ab6f3a2d9b170ca88fdd23d703feb3064",
-            "provider": "php-forge/baseline",
-            "source": "metadata/.github/linters/.editorconfig-checker.json",
-            "mode": "replace"
-        },
-        ".github/linters/.gitleaks.toml": {
-            "hash": "sha256:4016e5e7237b525fd32eaf50c10577c21f452863ce95a901c059fb90d6b9318a",
-            "provider": "php-forge/baseline",
-            "source": "metadata/.github/linters/.gitleaks.toml",
-            "mode": "replace"
-        },
-        ".github/linters/.markdown-lint.yml": {
-            "hash": "sha256:5d41c7471e15fea1b307a39791436179c5db6ae7c7daf00042d21750117bead4",
-            "provider": "php-forge/baseline",
-            "source": "metadata/.github/linters/.markdown-lint.yml",
-            "mode": "replace"
         }
     }
 }

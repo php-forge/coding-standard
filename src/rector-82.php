@@ -3,32 +3,17 @@
 declare(strict_types=1);
 
 use Rector\Config\RectorConfig;
-use Rector\Set\ValueObject\LevelSetList;
+use Rector\ValueObject\PhpVersion;
 
 /**
- * Rector configuration targeting PHP `8.2` syntax.
- *
- * Layers `LevelSetList::UP_TO_PHP_82` on top of the shared base configuration.
- *
- * ```php
- * <?php
- *
- * declare(strict_types=1);
- *
- * use Rector\Config\RectorConfig;
- *
- * return static function (RectorConfig $rectorConfig): void {
- *     $rectorConfig->import(__DIR__ . '/vendor/php-forge/coding-standard/src/rector-81.php');
- *     $rectorConfig->paths([__DIR__ . '/src', __DIR__ . '/tests']);
- * };
- * ```
+ * Applies the shared Rector rules and targets PHP `8.2` for migrations and generated syntax.
  */
 return static function (RectorConfig $rectorConfig): void {
-    (require __DIR__ . '/rector.php')($rectorConfig);
+    $rectorConfig->import(__DIR__ . '/rector.php');
 
-    $rectorConfig->sets(
-        [
-            LevelSetList::UP_TO_PHP_82,
-        ],
-    );
+    $builder = RectorConfig::configure()
+        ->withPhpSets(php82: true)
+        ->withPhpVersion(PhpVersion::PHP_82);
+
+    $builder($rectorConfig);
 };
