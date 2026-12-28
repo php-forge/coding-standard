@@ -1,6 +1,4 @@
-# Shared by php-forge/coding-standard. ECS owns the formatting; StyleCI checks
-# the part of PER-CS 3.0 it can express without contradicting ECS, plus the
-# checks ECS does not run. Keep project exceptions in ecs.php.
+# PER-CS 3.0 for StyleCI, shared by php-forge/coding-standard.
 preset: none
 
 risky: true
@@ -69,7 +67,7 @@ enabled:
   - union_type_without_spaces
   - unix_line_endings
 
-  # Checks that ECS does not run
+  # Additional checks
   - alpha_ordered_traits
   - array_push
   - combine_consecutive_issets

@@ -42,12 +42,7 @@ vendor/bin/ecs check --fix
   so a separate set loaded with `withSets()` only to keep them is no longer needed.
 - **Uses `yii2-extensions/scaffold`.** Replace it with `php-forge/scaffold:^0.7.3` and allow that plugin. The templates
   moved from `src/config/` to `scaffold/`; existing root files stay as they are.
-- **Uses PHP Forge Scaffold.** This package now provides `.styleci.yml`. List it after `php-forge/baseline` in
-  `allowed-packages`. The first `sync` replaces a `.styleci.yml` that scaffold already manages and the project has not
-  edited, and also one that scaffold does not manage yet. To keep the project's own file, add `.styleci.yml` to
-  `extra.scaffold.ignore` before synchronizing. See
-  [StyleCI](https://github.com/php-forge/coding-standard/blob/main/docs/configuration.md#styleci).
-- **Keeps its own `.styleci.yml`.** Set `version: 8.4` when the code uses PHP 8.4 syntax, and do not use the
-  `recommended` preset: it rewrites `Type|null`, PHPDoc alignment and concatenation spacing against ECS.
+- **Uses PHP Forge Scaffold.** List this package after `php-forge/baseline` in `allowed-packages`. It now provides
+  `.styleci.yml` and replaces the existing one; add `.styleci.yml` to `extra.scaffold.ignore` to keep yours.
 - **Loads `src/sets/php-81.php` or a later set without the shared rules.** Those sets no longer register
   `HeredocIndentationFixer`. Add it to the project's own rules to keep reindenting heredoc and nowdoc bodies.

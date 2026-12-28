@@ -99,14 +99,11 @@ ECS entrypoints return a builder. Rector entrypoints return a closure that accep
 
 ## StyleCI
 
-`.styleci.yml` uses `replace` mode, so package updates reach projects that have not edited it. It starts from the `none`
-preset and lists every fixer, because [StyleCI](https://docs.styleci.io/presets) has no PER preset: the part of PER-CS
-3.0 that StyleCI can express without contradicting ECS, parsed as PHP 8.4, followed by checks that ECS does not run.
-Braces, class definitions, function declarations, property visibility and `new` expressions stay with ECS. The file
-never converts heredocs to nowdocs, reindents them or rewrites `Type|null`. StyleCI cannot skip a rule for one file, so
-keep project-specific exceptions in `ecs.php`. The first synchronization also replaces an existing `.styleci.yml` that
-scaffold does not manage yet, and prints a warning. To keep a project's own file, add `.styleci.yml` to
-`extra.scaffold.ignore` before synchronizing.
+Scaffold copies `.styleci.yml` to the project root and updates it with the package. It applies PER-CS 3.0 and parses
+code as PHP 8.4.
+
+StyleCI does not read `ecs.php`. To use your own rules, add `.styleci.yml` to `extra.scaffold.ignore` before
+synchronizing; otherwise the first synchronization replaces the existing file.
 
 Continue with the [agent skill installation](agents.md) or the [upgrade guide](../UPGRADE.md).
 

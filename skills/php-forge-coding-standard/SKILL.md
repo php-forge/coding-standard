@@ -38,10 +38,11 @@ preview `vendor/bin/scaffold sync --dry-run` before synchronizing. Leave consume
 synchronization settings unchanged unless requested.
 
 The provider also ships `.styleci.yml` in `replace` mode. It uses the `none` preset with an explicit list: the part of
-PER-CS 3.0 that StyleCI can express, parsed as PHP 8.4, plus checks that ECS does not run. StyleCI has no PER preset and
-no per-file skips, so it must not duplicate a rule a project may skip or contradict ECS. Do not add a `disabled` list, a
-preset, `heredoc_to_nowdoc`, `heredoc_indentation` or a fixer that rewrites `Type|null`. The shared ECS rules follow
-PER-CS 3.0 except for `Type|null`. List this package after `php-forge/baseline`.
+PER-CS 3.0 that StyleCI can express, parsed as PHP 8.4, plus additional checks. StyleCI has no PER preset, reads only
+that file and has no per-file skips, so a skip in `ecs.php` does not reach a rule both tools apply, such as
+`single_quote`; a project that needs one keeps its own `.styleci.yml` through `extra.scaffold.ignore`. Do not add a
+`disabled` list, a preset, `heredoc_to_nowdoc`, `heredoc_indentation` or a fixer that rewrites `Type|null`. The shared
+ECS rules follow PER-CS 3.0 except for `Type|null`. List this package after `php-forge/baseline`.
 
 ## Verify the task
 
