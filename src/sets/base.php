@@ -16,7 +16,7 @@ use PhpCsFixer\Fixer\Strict\{DeclareStrictTypesFixer, StrictComparisonFixer, Str
 use PhpCsFixer\Fixer\StringNotation\SingleQuoteFixer;
 use PhpCsFixer\Fixer\Whitespace\{BlankLineBeforeStatementFixer, HeredocIndentationFixer, NoExtraBlankLinesFixer};
 use Symplify\CodingStandard\Fixer\Annotation\RemovePropertyVariableNameDescriptionFixer;
-use Symplify\CodingStandard\Fixer\Commenting\SingleLineInlineVarDocBlockFixer;
+use Symplify\CodingStandard\Fixer\Commenting\{FixParamNameTypoFixer, SingleLineInlineVarDocBlockFixer};
 use Symplify\EasyCodingStandard\Config\ECSConfig;
 
 return ECSConfig::configure()
@@ -122,6 +122,7 @@ return ECSConfig::configure()
     )
     ->withSkip(
         [
+            FixParamNameTypoFixer::class,
             HeredocIndentationFixer::class,
             RemovePropertyVariableNameDescriptionFixer::class,
             SingleLineInlineVarDocBlockFixer::class,

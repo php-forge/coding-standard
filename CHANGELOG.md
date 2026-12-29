@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## 0.4.2 Under development
 
+- fix: skip `FixParamNameTypoFixer`, which renamed the `@param` of a property hook after a parameter of the next function.
+
 ## 0.4.1 December 28, 2026
 
 - fix: keep the blank line between class imports and `use function` or `use const` imports after a grouped `use` statement.
