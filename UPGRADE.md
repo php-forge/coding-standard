@@ -3,6 +3,30 @@
 Each release lists first what every project has to do, then the cases that apply only to some projects. When upgrading
 across several releases, apply them in order, oldest first.
 
+## 0.5.0
+
+### Every project (0.5.0)
+
+1. Update the constraint:
+
+   ```bash
+   composer require --dev php-forge/coding-standard:^0.5
+   ```
+
+2. Apply the new rule, which writes each PHPUnit assertion with two or more arguments on several lines:
+
+   ```bash
+   vendor/bin/ecs check --fix
+   ```
+
+### Only if the project does one of these (0.5.0)
+
+- **Wants to keep short assertions on one line.** Skip the rule in `ecs.php`:
+
+  ```php
+  return Linter::AUTO->ecs(__DIR__)->withSkip([\PHPForge\CodingStandard\Fixer\MultilineAssertionFixer::class]);
+  ```
+
 ## 0.4.0
 
 ### Every project (0.4.0)

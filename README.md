@@ -26,7 +26,7 @@
 ## Installation
 
 ```bash
-composer require --dev php-forge/coding-standard:^0.4
+composer require --dev php-forge/coding-standard:^0.5
 ```
 
 ## Quick start

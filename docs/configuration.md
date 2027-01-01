@@ -56,6 +56,28 @@ return Linter::PHP_84->rector(__DIR__, 'extras')
 In ECS, a second `withRules()` or `withSkip()` call replaces the first, so group each list in one call. Pass extra paths
 to `ecs()` or `rector()`; `withPaths()` replaces the whole list.
 
+## Own rules
+
+The shared ECS rules include one rule of this package.
+
+`PHPForge\CodingStandard\Fixer\MultilineAssertionFixer` writes a PHPUnit assertion with two or more arguments on several
+lines, one argument on each, with a comma after the last one. It applies to `self::assert*()`, `static::assert*()` and
+`$this->assert*()`:
+
+```php
+// before
+self::assertSame('a', $value, 'Value must match.');
+
+// after
+self::assertSame(
+    'a',
+    $value,
+    'Value must match.',
+);
+```
+
+An assertion with one argument stays on its line. Skip the rule with `withSkip()` to keep short assertions on one line.
+
 ## Direct entrypoints
 
 Projects can also load these files from `vendor/php-forge/coding-standard/` directly:

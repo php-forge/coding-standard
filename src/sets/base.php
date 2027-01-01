@@ -15,6 +15,7 @@ use PhpCsFixer\Fixer\PhpUnit\PhpUnitTestCaseStaticMethodCallsFixer;
 use PhpCsFixer\Fixer\Strict\{DeclareStrictTypesFixer, StrictComparisonFixer, StrictParamFixer};
 use PhpCsFixer\Fixer\StringNotation\SingleQuoteFixer;
 use PhpCsFixer\Fixer\Whitespace\{BlankLineBeforeStatementFixer, HeredocIndentationFixer, NoExtraBlankLinesFixer};
+use PHPForge\CodingStandard\Fixer\MultilineAssertionFixer;
 use Symplify\CodingStandard\Fixer\Annotation\RemovePropertyVariableNameDescriptionFixer;
 use Symplify\CodingStandard\Fixer\Commenting\{FixParamNameTypoFixer, SingleLineInlineVarDocBlockFixer};
 use Symplify\EasyCodingStandard\Config\ECSConfig;
@@ -111,6 +112,7 @@ return ECSConfig::configure()
     ->withRules(
         [
             DeclareStrictTypesFixer::class,
+            MultilineAssertionFixer::class,
             NoUnusedImportsFixer::class,
             OrderedTraitsFixer::class,
             PhpdocSeparationFixer::class,
