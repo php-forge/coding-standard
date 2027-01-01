@@ -174,6 +174,32 @@ final class ArrayLayoutFixerProvider
                 function f(): void {}
                 PHP,
             ],
+            'block comment after the comma' => [
+                <<<'PHP'
+                <?php
+                $a = [1,/* note */ 2];
+                PHP,
+                <<<'PHP'
+                <?php
+                $a = [
+                    1,/* note */
+                    2,
+                ];
+                PHP,
+            ],
+            'block comment between elements' => [
+                <<<'PHP'
+                <?php
+                $a = [1, /* note */ 2];
+                PHP,
+                <<<'PHP'
+                <?php
+                $a = [
+                    1, /* note */
+                    2,
+                ];
+                PHP,
+            ],
             'call already on several lines' => [
                 <<<'PHP'
                 <?php
@@ -302,6 +328,22 @@ final class ArrayLayoutFixerProvider
                     ],
                     'b' => ['z' => 3],
                 ];
+                PHP,
+            ],
+            'one element of several lines as an argument' => [
+                <<<'PHP'
+                <?php
+                $a = build([[1, 2]], 3);
+                PHP,
+                <<<'PHP'
+                <?php
+                $a = build(
+                    [[
+                        1,
+                        2,
+                    ]],
+                    3,
+                );
                 PHP,
             ],
             'one element on several lines' => [

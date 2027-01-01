@@ -58,7 +58,7 @@ to `ecs()` or `rector()`; `withPaths()` replaces the whole list.
 
 ## Own rules
 
-The shared ECS rules include two rules of this package. Skip either with `withSkip()`.
+The shared ECS rules include two rules of this package. Skip either by adding it to the `withSkip()` list of `ecs.php`.
 
 `PHPForge\CodingStandard\Fixer\MultilineAssertionFixer` writes a PHPUnit assertion with two or more arguments on several
 lines, one argument on each, with a comma after the last one. It applies to `self::assert*()`, `static::assert*()` and

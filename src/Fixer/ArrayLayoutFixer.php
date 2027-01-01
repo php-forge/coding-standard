@@ -11,6 +11,7 @@ use PhpCsFixer\Tokenizer\{CT, Token, Tokens};
 use SplFileInfo;
 
 use function count;
+use function rtrim;
 use function str_contains;
 use function strlen;
 use function strpos;
@@ -123,6 +124,9 @@ final class ArrayLayoutFixer extends AbstractFixer implements WhitespacesAwareFi
                 $open += $this->splitCall($tokens, $open);
             } elseif ($this->canJoin($tokens, $open, $close, $last)) {
                 $this->join($tokens, $open, $close, $last);
+            } elseif (str_contains($tokens->generatePartialCode($open, $close), "\n")) {
+                // one element of several lines makes the array an argument of several lines too
+                $open += $this->splitCall($tokens, $open);
             }
         }
 
@@ -294,7 +298,8 @@ final class ArrayLayoutFixer extends AbstractFixer implements WhitespacesAwareFi
             $end = strpos($content, "\n");
 
             if ($end !== false) {
-                return $line . substr($content, 0, $end);
+                // the `\r` of a Windows line ending is not part of the line
+                return $line . rtrim(substr($content, 0, $end), "\r");
             }
 
             $line .= $content;
@@ -329,7 +334,7 @@ final class ArrayLayoutFixer extends AbstractFixer implements WhitespacesAwareFi
     }
 
     /**
-     * Ends the line after the token, unless a comment follows it on the same line.
+     * Ends the line after the token, or after the comment that follows it on the same line.
      *
      * @param Tokens<Token> $tokens Tokens of the file.
      * @param int $index Index of the token that ends its line.
@@ -344,12 +349,16 @@ final class ArrayLayoutFixer extends AbstractFixer implements WhitespacesAwareFi
             ],
         );
 
-        if ($next->isWhitespace() === false) {
-            if ($next->isComment() === false) {
-                $tokens->insertAt($index + 1, $lineEnding);
+        if ($next->isComment()) {
+            $this->newLineAfter($tokens, $index + 1);
+        } elseif ($next->isWhitespace() === false) {
+            $tokens->insertAt($index + 1, $lineEnding);
+        } elseif (str_contains($next->getContent(), "\n") === false) {
+            if ($tokens[$index + 2]->isComment()) {
+                $this->newLineAfter($tokens, $index + 2);
+            } else {
+                $tokens[$index + 1] = $lineEnding;
             }
-        } elseif (str_contains($next->getContent(), "\n") === false && $tokens[$index + 2]->isComment() === false) {
-            $tokens[$index + 1] = $lineEnding;
         }
     }
 

@@ -58,6 +58,23 @@ final class ArrayLayoutFixerTest extends TestCase
         );
     }
 
+    public function testFixJoinsOneElementUpToTheLineLengthWithWindowsLineEndings(): void
+    {
+        $value = str_repeat('a', 120 - strlen("\$a = ['x' => ''];"));
+
+        $fixer = new ArrayLayoutFixer();
+
+        $tokens = Tokens::fromCode("<?php\r\n\$a = [\r\n    'x' => '{$value}',\r\n];\r\n");
+
+        $fixer->fix(new SplFileInfo(__FILE__), $tokens);
+
+        self::assertSame(
+            "<?php\r\n\$a = ['x' => '{$value}'];\r\n",
+            $tokens->generateCode(),
+            "The '\\r' of the line ending must not count as a character of the line.",
+        );
+    }
+
     #[DataProviderExternal(ArrayLayoutFixerProvider::class, 'untouched')]
     public function testFixLeavesOtherCodeAsItIs(string $code): void
     {
