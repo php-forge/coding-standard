@@ -92,9 +92,22 @@ final class MultilineAssertionFixer extends AbstractFixer implements Whitespaces
             $next = $tokens[$open + 1];
 
             if ($next->isWhitespace() === false) {
-                $tokens->insertAt($open + 1, new Token([T_WHITESPACE, $this->whitespacesConfig->getLineEnding()]));
+                $tokens->insertAt(
+                    $open + 1,
+                    new Token(
+                        [
+                            T_WHITESPACE,
+                            $this->whitespacesConfig->getLineEnding(),
+                        ],
+                    ),
+                );
             } elseif (str_contains($next->getContent(), "\n") === false) {
-                $tokens[$open + 1] = new Token([T_WHITESPACE, $this->whitespacesConfig->getLineEnding()]);
+                $tokens[$open + 1] = new Token(
+                    [
+                        T_WHITESPACE,
+                        $this->whitespacesConfig->getLineEnding(),
+                    ],
+                );
             }
         }
     }
@@ -121,9 +134,21 @@ final class MultilineAssertionFixer extends AbstractFixer implements Whitespaces
         }
 
         if ($tokens[$operator]->isGivenKind(T_DOUBLE_COLON)) {
-            return in_array(strtolower($tokens[$receiver]->getContent()), ['self', 'static'], true);
+            return in_array(
+                strtolower($tokens[$receiver]->getContent()),
+                [
+                    'self',
+                    'static',
+                ],
+                true,
+            );
         }
 
-        return $tokens[$operator]->isObjectOperator() && $tokens[$receiver]->equals([T_VARIABLE, '$this']);
+        return $tokens[$operator]->isObjectOperator() && $tokens[$receiver]->equals(
+            [
+                T_VARIABLE,
+                '$this',
+            ],
+        );
     }
 }

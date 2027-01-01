@@ -58,7 +58,7 @@ to `ecs()` or `rector()`; `withPaths()` replaces the whole list.
 
 ## Own rules
 
-The shared ECS rules include one rule of this package.
+The shared ECS rules include two rules of this package. Skip either with `withSkip()`.
 
 `PHPForge\CodingStandard\Fixer\MultilineAssertionFixer` writes a PHPUnit assertion with two or more arguments on several
 lines, one argument on each, with a comma after the last one. It applies to `self::assert*()`, `static::assert*()` and
@@ -76,7 +76,39 @@ self::assertSame(
 );
 ```
 
-An assertion with one argument stays on its line. Skip the rule with `withSkip()` to keep short assertions on one line.
+An assertion with one argument stays on its line.
+
+`PHPForge\CodingStandard\Fixer\ArrayLayoutFixer` writes an array by its number of elements. With two or more, each
+element is on its own line, with a comma after the last one. With one, the array is on one line, when that line stays
+within 120 characters and the array has no comment and no value of several lines. Nested arrays follow the same rule,
+and a call that receives an array of several lines gets one argument on each line:
+
+```php
+// before
+$options = ['class' => 'btn', 'data' => ['id' => 1]];
+$single = [
+    'class' => 'btn',
+];
+echo Html::tag('button', 'Save', ['class' => 'btn', 'type' => 'submit']);
+
+// after
+$options = [
+    'class' => 'btn',
+    'data' => ['id' => 1],
+];
+$single = ['class' => 'btn'];
+echo Html::tag(
+    'button',
+    'Save',
+    [
+        'class' => 'btn',
+        'type' => 'submit',
+    ],
+);
+```
+
+The rule reads short arrays only. It leaves destructuring as it is, and also an array in the parentheses of a control
+structure, such as `foreach (['src', 'tests'] as $directory)`.
 
 ## Direct entrypoints
 

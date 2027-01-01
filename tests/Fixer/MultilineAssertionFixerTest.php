@@ -111,7 +111,12 @@ final class MultilineAssertionFixerTest extends TestCase
         $tokens = Tokens::fromCode($code);
         $file = new SplFileInfo(__FILE__);
 
-        foreach ([new MultilineAssertionFixer(), new MethodArgumentSpaceFixer()] as $fixer) {
+        $fixers = [
+            new MultilineAssertionFixer(),
+            new MethodArgumentSpaceFixer(),
+        ];
+
+        foreach ($fixers as $fixer) {
             $fixer->fix($file, $tokens);
         }
 

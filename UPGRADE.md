@@ -13,7 +13,8 @@ Update the constraint:
 composer require --dev php-forge/coding-standard:^0.5
 ```
 
-Then apply the new rule, which writes each PHPUnit assertion with two or more arguments on several lines:
+Then apply the two new rules. They write an array with two or more elements, and a PHPUnit assertion with two or more
+arguments, on several lines, and join an array with one element on one line. Expect changes in most files:
 
 ```bash
 vendor/bin/ecs check --fix
@@ -21,10 +22,12 @@ vendor/bin/ecs check --fix
 
 ### Only if the project does one of these (0.5.0)
 
-- **Wants to keep short assertions on one line.** Skip the rule in `ecs.php`:
+- **Wants to keep short arrays or short assertions on one line.** Skip the rule in `ecs.php`:
 
   ```php
-  return Linter::AUTO->ecs(__DIR__)->withSkip([\PHPForge\CodingStandard\Fixer\MultilineAssertionFixer::class]);
+  use PHPForge\CodingStandard\Fixer\{ArrayLayoutFixer, MultilineAssertionFixer};
+
+  return Linter::AUTO->ecs(__DIR__)->withSkip([ArrayLayoutFixer::class, MultilineAssertionFixer::class]);
   ```
 
 ## 0.4.0
