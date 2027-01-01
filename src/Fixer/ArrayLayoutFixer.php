@@ -424,9 +424,13 @@ final class ArrayLayoutFixer extends AbstractFixer implements WhitespacesAwareFi
                         ']',
                     ],
                 ) === false)
-                || ($next->isWhitespace() && str_contains($next->getContent(), "\n"))
             ) {
                 break;
+            }
+
+            if ($next->isWhitespace() && str_contains($next->getContent(), "\n")) {
+                // this call has its arguments on several lines already, but the call around it may not
+                continue;
             }
 
             $last = $tokens->getPrevMeaningfulToken(

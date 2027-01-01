@@ -252,6 +252,39 @@ final class ArrayLayoutFixerProvider
                 ): array => $items;
                 PHP,
             ],
+            'grouping parentheses' => [
+                <<<'PHP'
+                <?php
+                $a = ($b + ['x' => 1, 'y' => 2]);
+                PHP,
+                <<<'PHP'
+                <?php
+                $a = ($b + [
+                    'x' => 1,
+                    'y' => 2,
+                ]);
+                PHP,
+            ],
+            'inner call already on several lines' => [
+                <<<'PHP'
+                <?php
+                $a = outer(inner(
+                    [1, 2],
+                ), 3);
+                PHP,
+                <<<'PHP'
+                <?php
+                $a = outer(
+                    inner(
+                        [
+                            1,
+                            2,
+                        ],
+                    ),
+                    3,
+                );
+                PHP,
+            ],
             'keyed with two elements' => [
                 <<<'PHP'
                 <?php
