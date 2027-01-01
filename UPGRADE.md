@@ -7,17 +7,17 @@ across several releases, apply them in order, oldest first.
 
 ### Every project (0.5.0)
 
-1. Update the constraint:
+Update the constraint:
 
-   ```bash
-   composer require --dev php-forge/coding-standard:^0.5
-   ```
+```bash
+composer require --dev php-forge/coding-standard:^0.5
+```
 
-2. Apply the new rule, which writes each PHPUnit assertion with two or more arguments on several lines:
+Then apply the new rule, which writes each PHPUnit assertion with two or more arguments on several lines:
 
-   ```bash
-   vendor/bin/ecs check --fix
-   ```
+```bash
+vendor/bin/ecs check --fix
+```
 
 ### Only if the project does one of these (0.5.0)
 
