@@ -24,8 +24,9 @@ use function substr;
  * An array with two or more elements gets one element on each line and a comma after the last one. An array with one
  * element that spans several lines is joined when the line stays within {@see LINE_LENGTH} characters and the array has
  * no comment and no value of several lines, such as a nested array with two elements or a closure. Nested arrays follow
- * the same rule. The fixer reads short arrays only, and leaves destructuring and the arrays in the parentheses of a
- * control structure, such as `foreach (['a', 'b'] as $item)`, as they are.
+ * the same rule. The fixer reads short arrays only. It leaves as they are destructuring, the arrays in the parentheses
+ * of a control structure, such as `foreach (['a', 'b'] as $item)`, and the arrays that are a branch of a ternary, such
+ * as `$first ? [$a, $b] : [$b, $a]`.
  *
  * A call that receives an array of several lines gets one argument on each line. The fixer decides the line breaks;
  * `array_indentation` indents the elements and `method_argument_space` places the arguments, so both rules must be
@@ -105,6 +106,7 @@ final class ArrayLayoutFixer extends AbstractFixer implements WhitespacesAwareFi
             if (
                 $tokens[$open]->isGivenKind(CT::T_ARRAY_SQUARE_BRACE_OPEN) === false
                 || $this->inControlStructure($tokens, $open)
+                || $this->inTernary($tokens, $open)
             ) {
                 continue;
             }
@@ -251,6 +253,29 @@ final class ArrayLayoutFixer extends AbstractFixer implements WhitespacesAwareFi
             $keyword = $tokens->getPrevMeaningfulToken($start);
 
             if ($keyword !== null && $tokens[$start]->equals('(') && $tokens[$keyword]->isGivenKind(self::CONTROL_KINDS)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * Tells whether the token is a branch of a ternary, or is in an array or in parentheses that are one.
+     *
+     * @param Tokens<Token> $tokens Tokens of the file.
+     * @param int $index Index of the token.
+     */
+    private function inTernary(Tokens $tokens, int $index): bool
+    {
+        for ($start = $index; $start !== null; $start = $this->blockStart($tokens, $start)) {
+            if ($tokens[$start]->equals('{')) {
+                return false;
+            }
+
+            $operator = $tokens->getPrevMeaningfulToken($start);
+
+            if ($operator !== null && $tokens[$operator]->equalsAny(['?', ':'])) {
                 return true;
             }
         }
