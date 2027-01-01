@@ -95,6 +95,38 @@ final class ArrayLayoutFixerProvider
                 );
                 PHP,
             ],
+            'argument of a dynamic function call' => [
+                <<<'PHP'
+                <?php
+                $a = ${$name}([1, 2], 3);
+                PHP,
+                <<<'PHP'
+                <?php
+                $a = ${$name}(
+                    [
+                        1,
+                        2,
+                    ],
+                    3,
+                );
+                PHP,
+            ],
+            'argument of a dynamic method call' => [
+                <<<'PHP'
+                <?php
+                $a = $this->{$method}([1, 2], 3);
+                PHP,
+                <<<'PHP'
+                <?php
+                $a = $this->{$method}(
+                    [
+                        1,
+                        2,
+                    ],
+                    3,
+                );
+                PHP,
+            ],
             'argument of a method call' => [
                 <<<'PHP'
                 <?php

@@ -37,6 +37,8 @@ final class ArrayLayoutFixer extends AbstractFixer implements WhitespacesAwareFi
      * Kinds of the token before the parentheses of a call or of a declaration with parameters.
      */
     private const CALLABLE_KINDS = [
+        CT::T_DYNAMIC_PROP_BRACE_CLOSE,
+        CT::T_DYNAMIC_VAR_BRACE_CLOSE,
         T_FN,
         T_FUNCTION,
         T_NAME_FULLY_QUALIFIED,
