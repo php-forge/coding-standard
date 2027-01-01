@@ -3,6 +3,33 @@
 Each release lists first what every project has to do, then the cases that apply only to some projects. When upgrading
 across several releases, apply them in order, oldest first.
 
+## 0.5.0
+
+### Every project (0.5.0)
+
+Update the constraint:
+
+```bash
+composer require --dev php-forge/coding-standard:^0.5
+```
+
+Two new rules write an array with two or more elements, and a PHPUnit assertion with two or more arguments, on several
+lines, and join an array with one element on one line. To keep short arrays or short assertions on one line, skip the
+rule in `ecs.php` before the next step, because skipping it later does not undo its changes. ECS keeps only the last
+`withSkip()` call, so add the classes to the list that `ecs.php` already has:
+
+```php
+use PHPForge\CodingStandard\Fixer\{ArrayLayoutFixer, MultilineAssertionFixer};
+
+return Linter::AUTO->ecs(__DIR__)->withSkip([ArrayLayoutFixer::class, MultilineAssertionFixer::class]);
+```
+
+Then apply the rules. Expect changes in most files:
+
+```bash
+vendor/bin/ecs check --fix
+```
+
 ## 0.4.0
 
 ### Every project (0.4.0)

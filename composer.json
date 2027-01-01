@@ -24,16 +24,22 @@
         "symplify/easy-coding-standard": "^13.3.2"
     },
     "require-dev": {
-        "php-forge/scaffold": "^0.7.3"
+        "php-forge/scaffold": "^0.7.3",
+        "phpunit/phpunit": "^12.5"
     },
     "autoload": {
         "psr-4": {
             "PHPForge\\CodingStandard\\": "src/"
         }
     },
+    "autoload-dev": {
+        "psr-4": {
+            "PHPForge\\CodingStandard\\Tests\\": "tests/"
+        }
+    },
     "extra": {
         "branch-alias": {
-            "dev-main": "0.5.x-dev"
+            "dev-main": "0.6.x-dev"
         },
         "scaffold": {
             "manifest": "scaffold.json",
@@ -56,6 +62,7 @@
         "ecs": "ecs check --fix",
         "ecs-check": "ecs check --ansi",
         "rector": "rector process",
-        "rector-check": "rector process --dry-run"
+        "rector-check": "rector process --dry-run",
+        "tests": "phpunit"
     }
 }

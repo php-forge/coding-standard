@@ -56,6 +56,60 @@ return Linter::PHP_84->rector(__DIR__, 'extras')
 In ECS, a second `withRules()` or `withSkip()` call replaces the first, so group each list in one call. Pass extra paths
 to `ecs()` or `rector()`; `withPaths()` replaces the whole list.
 
+## Own rules
+
+The shared ECS rules include two rules of this package. Skip either by adding it to the `withSkip()` list of `ecs.php`.
+
+`PHPForge\CodingStandard\Fixer\MultilineAssertionFixer` writes a PHPUnit assertion with two or more arguments on several
+lines, one argument on each, with a comma after the last one. It applies to `self::assert*()`, `static::assert*()` and
+`$this->assert*()`:
+
+```php
+// before
+self::assertSame('a', $value, 'Value must match.');
+
+// after
+self::assertSame(
+    'a',
+    $value,
+    'Value must match.',
+);
+```
+
+An assertion with one argument stays on its line.
+
+`PHPForge\CodingStandard\Fixer\ArrayLayoutFixer` writes an array by its number of elements. With two or more, each
+element is on its own line, with a comma after the last one. With one, the array is on one line, when that line stays
+within 120 characters and the array has no comment and no value of several lines. Nested arrays follow the same rule,
+and a call that receives an array of several lines gets one argument on each line:
+
+```php
+// before
+$options = ['class' => 'btn', 'data' => ['id' => 1]];
+$single = [
+    'class' => 'btn',
+];
+echo Html::tag('button', 'Save', ['class' => 'btn', 'type' => 'submit']);
+
+// after
+$options = [
+    'class' => 'btn',
+    'data' => ['id' => 1],
+];
+$single = ['class' => 'btn'];
+echo Html::tag(
+    'button',
+    'Save',
+    [
+        'class' => 'btn',
+        'type' => 'submit',
+    ],
+);
+```
+
+The rule reads short arrays only. It leaves destructuring as it is, and also an array in the parentheses of a control
+structure, such as `foreach (['src', 'tests'] as $directory)`.
+
 ## Direct entrypoints
 
 Projects can also load these files from `vendor/php-forge/coding-standard/` directly:

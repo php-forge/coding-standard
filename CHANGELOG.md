@@ -5,7 +5,9 @@ All notable changes to this project will be documented in this file.
 The format is based on [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## 0.4.3 Under development
+## 0.5.0 Under development
+
+- feat!: add `ArrayLayoutFixer` and `MultilineAssertionFixer`, which lay out arrays and PHPUnit assertions by their size.
 
 ## 0.4.2 December 28, 2026
 
