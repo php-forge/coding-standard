@@ -379,6 +379,21 @@ final class ArrayLayoutFixerProvider
                 };
                 PHP,
             ],
+            'named argument' => [
+                <<<'PHP'
+                <?php
+                $a = build(items: ['x', 'y']);
+                PHP,
+                <<<'PHP'
+                <?php
+                $a = build(
+                    items: [
+                        'x',
+                        'y',
+                    ],
+                );
+                PHP,
+            ],
             'nested arrays' => [
                 <<<'PHP'
                 <?php
@@ -392,6 +407,19 @@ final class ArrayLayoutFixerProvider
                         'y' => 2,
                     ],
                     'b' => ['z' => 3],
+                ];
+                PHP,
+            ],
+            'null coalescing operand' => [
+                <<<'PHP'
+                <?php
+                $a = $b ?? ['x', 'y'];
+                PHP,
+                <<<'PHP'
+                <?php
+                $a = $b ?? [
+                    'x',
+                    'y',
                 ];
                 PHP,
             ],
@@ -513,6 +541,19 @@ final class ArrayLayoutFixerProvider
                 $a = [
                     ...$b,
                     'y' => 2,
+                ];
+                PHP,
+            ],
+            'ternary branches with a spread' => [
+                <<<'PHP'
+                <?php
+                $a = [...($first ? [$b, $c] : [$c, $b]), 1];
+                PHP,
+                <<<'PHP'
+                <?php
+                $a = [
+                    ...($first ? [$b, $c] : [$c, $b]),
+                    1,
                 ];
                 PHP,
             ],
@@ -656,6 +697,32 @@ final class ArrayLayoutFixerProvider
                         2,
                     ],
                 ];
+                PHP,
+            ],
+            'short ternary branch' => [
+                <<<'PHP'
+                <?php
+                $a = $b ?: ['x', 'y'];
+                PHP,
+            ],
+            'ternary branch on several lines' => [
+                <<<'PHP'
+                <?php
+                $a = $first ? [
+                    'x',
+                ] : [];
+                PHP,
+            ],
+            'ternary branch with a nested array' => [
+                <<<'PHP'
+                <?php
+                $a = $first ? [['x', 'y'], 'z'] : [];
+                PHP,
+            ],
+            'ternary branches' => [
+                <<<'PHP'
+                <?php
+                $a = $first ? [$b, $c] : [$c, $b];
                 PHP,
             ],
             'while condition' => [

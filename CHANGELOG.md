@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## 0.5.1 Under development
 
+- fix: keep the arrays that are a branch of a ternary as they are written in `ArrayLayoutFixer`.
+
 ## 0.5.0 January 1, 2027
 
 - feat!: add `ArrayLayoutFixer` and `MultilineAssertionFixer`, which lay out arrays and PHPUnit assertions by their size.
