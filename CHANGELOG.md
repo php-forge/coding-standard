@@ -5,6 +5,8 @@ All notable changes to this project will be documented in this file.
 The format is based on [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 0.5.4 Under development
+
 ## 0.5.3 January 2, 2027
 
 - fix: write the element of a one-element array on its own lines when it spans several, so `[[1, 2]]` is not kept together.
