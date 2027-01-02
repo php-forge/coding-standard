@@ -189,21 +189,33 @@ final class ArrayLayoutFixerProvider
                 <?php $a = [1];
                 PHP,
             ],
-            'attribute argument' => [
+            'attribute of a method' => [
                 <<<'PHP'
                 <?php
-                #[TestWith(['a', 'b'])]
-                function f(): void {}
+                final class A
+                {
+                    #[DataProvider('items')]
+                    #[TestWith(['a', 'b'])]
+                    public function f(): void
+                    {
+                        $a = ['x', 'y'];
+                    }
+                }
                 PHP,
                 <<<'PHP'
                 <?php
-                #[TestWith(
-                    [
-                        'a',
-                        'b',
-                    ],
-                )]
-                function f(): void {}
+                final class A
+                {
+                    #[DataProvider('items')]
+                    #[TestWith(['a', 'b'])]
+                    public function f(): void
+                    {
+                        $a = [
+                            'x',
+                            'y',
+                        ];
+                    }
+                }
                 PHP,
             ],
             'block comment after the comma' => [
@@ -586,6 +598,31 @@ final class ArrayLayoutFixerProvider
                 <<<'PHP'
                 <?php
                 $a = $b['x']['y'];
+                PHP,
+            ],
+            'attribute argument' => [
+                <<<'PHP'
+                <?php
+                #[TestWith(['a', 'b'])]
+                function f(): void {}
+                PHP,
+            ],
+            'attribute on several lines' => [
+                <<<'PHP'
+                <?php
+                #[TestWith(
+                    [
+                        'a',
+                    ],
+                )]
+                function f(): void {}
+                PHP,
+            ],
+            'attribute with nested arrays' => [
+                <<<'PHP'
+                <?php
+                #[TestWith(['[3,\"x\"]', [3, 'x']])]
+                function f(): void {}
                 PHP,
             ],
             'comment after an element' => [
