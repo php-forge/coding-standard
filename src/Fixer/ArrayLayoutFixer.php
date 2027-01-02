@@ -24,9 +24,10 @@ use function substr;
  * An array with two or more elements gets one element on each line and a comma after the last one. An array with one
  * element that spans several lines is joined when the line stays within {@see LINE_LENGTH} characters and the array has
  * no comment and no value of several lines, such as a nested array with two elements or a closure. Nested arrays follow
- * the same rule. The fixer reads short arrays only. It leaves as they are destructuring, the arrays in the parentheses
- * of a control structure, such as `foreach (['a', 'b'] as $item)`, and the arrays that are a branch of a ternary, such
- * as `$first ? [$a, $b] : [$b, $a]`.
+ * the same rule. The fixer reads short arrays only. It leaves as they are destructuring, the arrays of an attribute,
+ * such as `#[TestWith(['a', 'b'])]`, the arrays in the parentheses of a control structure, such as
+ * `foreach (['a', 'b'] as $item)`, and the arrays that are a branch of a ternary, such as
+ * `$first ? [$a, $b] : [$b, $a]`.
  *
  * A call that receives an array of several lines gets one argument on each line. The fixer decides the line breaks;
  * `array_indentation` indents the elements and `method_argument_space` places the arguments, so both rules must be
@@ -105,6 +106,7 @@ final class ArrayLayoutFixer extends AbstractFixer implements WhitespacesAwareFi
         for ($open = $tokens->count() - 1; $open > 0; $open--) {
             if (
                 $tokens[$open]->isGivenKind(CT::T_ARRAY_SQUARE_BRACE_OPEN) === false
+                || $this->inAttribute($tokens, $open)
                 || $this->inControlStructure($tokens, $open)
                 || $this->inTernary($tokens, $open)
             ) {
@@ -235,6 +237,27 @@ final class ArrayLayoutFixer extends AbstractFixer implements WhitespacesAwareFi
         }
 
         return $commas;
+    }
+
+    /**
+     * Tells whether the token is in an attribute, such as `#[TestWith(['a', 'b'])]`.
+     *
+     * @param Tokens<Token> $tokens Tokens of the file.
+     * @param int $index Index of the token.
+     */
+    private function inAttribute(Tokens $tokens, int $index): bool
+    {
+        for ($start = $this->blockStart($tokens, $index); $start !== null; $start = $this->blockStart($tokens, $start)) {
+            if ($tokens[$start]->isGivenKind(T_ATTRIBUTE)) {
+                return true;
+            }
+
+            if ($tokens[$start]->equals('{')) {
+                return false;
+            }
+        }
+
+        return false;
     }
 
     /**

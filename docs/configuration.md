@@ -107,8 +107,9 @@ echo Html::tag(
 );
 ```
 
-The rule reads short arrays only. It leaves as they are destructuring, an array in the parentheses of a control
-structure, such as `foreach (['src', 'tests'] as $directory)`, and an array that is a branch of a ternary, such as
+The rule reads short arrays only. It leaves as they are destructuring, an array of an attribute, such as
+`#[TestWith(['a', 'b'])]`, an array in the parentheses of a control structure, such as
+`foreach (['src', 'tests'] as $directory)`, and an array that is a branch of a ternary, such as
 `$first ? [$a, $b] : [$b, $a]`.
 
 ## Direct entrypoints
