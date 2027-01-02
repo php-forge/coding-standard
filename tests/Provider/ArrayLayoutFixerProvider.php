@@ -435,6 +435,29 @@ final class ArrayLayoutFixerProvider
                 ];
                 PHP,
             ],
+            'one element in nested arrays' => [
+                <<<'PHP'
+                <?php
+                $a = ['assetManager' => ['bundles' => [GridAsset::class => ['js' => [['grid.js', 'async' => true]]]]]];
+                PHP,
+                <<<'PHP'
+                <?php
+                $a = [
+                    'assetManager' => [
+                        'bundles' => [
+                            GridAsset::class => [
+                                'js' => [
+                                    [
+                                        'grid.js',
+                                        'async' => true,
+                                    ],
+                                ],
+                            ],
+                        ],
+                    ],
+                ];
+                PHP,
+            ],
             'one element of several lines as an argument' => [
                 <<<'PHP'
                 <?php
@@ -443,10 +466,12 @@ final class ArrayLayoutFixerProvider
                 <<<'PHP'
                 <?php
                 $a = build(
-                    [[
-                        1,
-                        2,
-                    ]],
+                    [
+                        [
+                            1,
+                            2,
+                        ],
+                    ],
                     3,
                 );
                 PHP,
@@ -461,6 +486,22 @@ final class ArrayLayoutFixerProvider
                 <<<'PHP'
                 <?php
                 $a = ['x' => 1];
+                PHP,
+            ],
+            'one element with a closure' => [
+                <<<'PHP'
+                <?php
+                $a = ['x' => static function (): int {
+                    return 1;
+                }];
+                PHP,
+                <<<'PHP'
+                <?php
+                $a = [
+                    'x' => static function (): int {
+                        return 1;
+                    },
+                ];
                 PHP,
             ],
             'one element with a space before the comma' => [
@@ -714,6 +755,12 @@ final class ArrayLayoutFixerProvider
                 $a = [
                     'a-very-long-key-that-takes-space' => 'a value that is long enough to push the joined line over the limit of the rule',
                 ];
+                PHP,
+            ],
+            'one element over the line length on one line' => [
+                <<<'PHP'
+                <?php
+                $a = ['a-very-long-key-that-takes-space' => 'a value that is long enough to push the joined line over the limit of the rule!!'];
                 PHP,
             ],
             'one element with a comment' => [
