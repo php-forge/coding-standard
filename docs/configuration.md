@@ -80,8 +80,9 @@ An assertion with one argument stays on its line.
 
 `PHPForge\CodingStandard\Fixer\ArrayLayoutFixer` writes an array by its number of elements. With two or more, each
 element is on its own line, with a comma after the last one. With one, the array is on one line, when that line stays
-within 120 characters and the array has no comment and no value of several lines. Nested arrays follow the same rule,
-and a call that receives an array of several lines gets one argument on each line:
+within 120 characters and the array has no comment and no value of several lines; a value of several lines gets its own
+lines, so `[[1, 2]]` does not keep its brackets together. Nested arrays follow the same rule, and a call that receives
+an array of several lines gets one argument on each line:
 
 ```php
 // before

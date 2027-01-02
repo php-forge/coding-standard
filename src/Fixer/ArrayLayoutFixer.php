@@ -23,7 +23,8 @@ use function substr;
  *
  * An array with two or more elements gets one element on each line and a comma after the last one. An array with one
  * element that spans several lines is joined when the line stays within {@see LINE_LENGTH} characters and the array has
- * no comment and no value of several lines, such as a nested array with two elements or a closure. Nested arrays follow
+ * no comment and no value of several lines, such as a nested array with two elements or a closure. Otherwise its
+ * element gets its own lines, so `[[1, 2]]` does not keep its brackets together. Nested arrays follow
  * the same rule. The fixer reads short arrays only. It leaves as they are destructuring, the arrays of an attribute,
  * such as `#[TestWith(['a', 'b'])]`, the arrays in the parentheses of a control structure, such as
  * `foreach (['a', 'b'] as $item)`, and the arrays that are a branch of a ternary, such as
@@ -131,7 +132,9 @@ final class ArrayLayoutFixer extends AbstractFixer implements WhitespacesAwareFi
             } elseif ($this->canJoin($tokens, $open, $close, $last)) {
                 $this->join($tokens, $open, $close, $last);
             } elseif (str_contains($tokens->generatePartialCode($open, $close), "\n")) {
-                // one element of several lines makes the array an argument of several lines too
+                // one element that does not fit on the line of the array gets its own lines, as several elements do
+                $this->split($tokens, $open, $close, $last, $commas);
+
                 $open += $this->splitCall($tokens, $open);
             }
         }

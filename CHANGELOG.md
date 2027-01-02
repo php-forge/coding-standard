@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## 0.5.3 Under development
 
+- fix: write the element of a one-element array on its own lines when it spans several, so `[[1, 2]]` is not kept together.
+
 ## 0.5.2 January 2, 2027
 
 - fix: keep the arrays of an attribute, such as `#[TestWith(['a', 'b'])]`, as they are written in `ArrayLayoutFixer`.
